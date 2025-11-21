@@ -1,0 +1,51 @@
+archetype (adl_version=1.4; uid=2828ea2e-10bf-4ee0-a5f9-1048c4ff6040)
+	openEHR-EHR-EVALUATION.nmrc.v0
+
+concept
+	[at0000]
+
+language
+	original_language = <[ISO_639-1::en]>
+
+description
+	original_author = <
+		["date"] = <"2025-11-21">
+	>
+	lifecycle_state = <"unmanaged">
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+		>
+	>
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_organisation"] = <"openEHR Foundation">
+		["original_namespace"] = <"org.openehr">
+		["original_publisher"] = <"openEHR Foundation">
+		["custodian_namespace"] = <"org.openehr">
+		["MD5-CAM-1.0.1"] = <"2f12c2bcb8f0e95dbe6db2919a6b303b">
+		["build_uid"] = <"846fc3c2-21b3-3975-ad05-c08093c98dea">
+	>
+
+definition
+	EVALUATION[at0000] matches {    -- Modified Medical Research Dyspnea Questionnaire (nMRC)
+		data matches {
+			ITEM_TREE[at0001] matches {*}    -- Item tree
+		}
+	}
+
+ontology
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Modified Medical Research Dyspnea Questionnaire (nMRC)">
+					description = <"nMRC">
+				>
+				["at0001"] = <
+					text = <"Item tree">
+					description = <"@ internal @">
+				>
+			>
+		>
+	>
