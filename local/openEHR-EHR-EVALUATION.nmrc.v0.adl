@@ -23,14 +23,28 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"2f12c2bcb8f0e95dbe6db2919a6b303b">
+		["MD5-CAM-1.0.1"] = <"4334d7bf27b2e72b8c31324f846d8a41">
 		["build_uid"] = <"846fc3c2-21b3-3975-ad05-c08093c98dea">
 	>
 
 definition
 	EVALUATION[at0000] matches {    -- Modified Medical Research Dyspnea Questionnaire (nMRC)
 		data matches {
-			ITEM_TREE[at0001] matches {*}    -- Item tree
+			ITEM_TREE[at0001] matches {    -- Item tree
+				items cardinality matches {0..*; unordered} matches {
+					ELEMENT[at0004] matches {    -- 1. Nariz Entupido?
+						value matches {
+							1|[local::at0005],
+							2|[local::at0006],
+							3|[local::at0007],
+							4|[local::at0008]
+						}
+					}
+				}
+			}
+		}
+		protocol matches {
+			ITEM_TREE[at0002] matches {*}    -- Item tree
 		}
 	}
 
@@ -45,6 +59,30 @@ ontology
 				["at0001"] = <
 					text = <"Item tree">
 					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Item tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"1. Nariz Entupido?">
+					description = <"">
+				>
+				["at0005"] = <
+					text = <"Nunca">
+					description = <"">
+				>
+				["at0006"] = <
+					text = <"Até 2 dias por semana">
+					description = <"">
+				>
+				["at0007"] = <
+					text = <"Mais de 2 dias por semana">
+					description = <"">
+				>
+				["at0008"] = <
+					text = <"Quase todos os dias">
+					description = <"">
 				>
 			>
 		>
