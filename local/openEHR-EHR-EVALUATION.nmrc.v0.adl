@@ -23,117 +23,38 @@ description
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"a91702837ef63b67630aff84580a3da8">
+		["MD5-CAM-1.0.1"] = <"43f22ebe4b13cd16adbc4718da639a71">
 		["build_uid"] = <"846fc3c2-21b3-3975-ad05-c08093c98dea">
 	>
 
 definition
-	EVALUATION[at0000] matches {    -- Modified Medical Research Dyspnea Questionnaire (nMRC)
+	EVALUATION[at0000] matches {    -- Modified Medical Research Council Dyspnea Questionnaire (nMRC)
 		data matches {
 			ITEM_TREE[at0001] matches {    -- Item tree
 				items cardinality matches {0..*; unordered} matches {
-					ELEMENT[at0039] occurrences matches {0..1} matches {    -- 1. Nariz Entupido?
+					ELEMENT[at0039] occurrences matches {0..1} matches {    -- 0. I only feel short of breath when I do intense physical exercise
 						value matches {
-							1|[local::at0040],
-							2|[local::at0041],
-							3|[local::at0042],
-							4|[local::at0043]
+							DV_ORDINAL matches {*}
 						}
 					}
-					ELEMENT[at0004] matches {    -- 1. Clogged nose?
+					ELEMENT[at0004] matches {    -- 1. I get short of breath when rushing or walking on an incline.
 						value matches {
-							1|[local::at0005],
-							2|[local::at0006],
-							3|[local::at0007],
-							4|[local::at0008]
+							DV_ORDINAL matches {*}
 						}
 					}
-					ELEMENT[at0049] occurrences matches {0..1} matches {    -- 1. Clogged nose?
+					ELEMENT[at0049] occurrences matches {0..1} matches {    -- 2. I walk slower than other people due to shortness of breath, or I have to stop to catch my breath when walking at my normal pace
 						value matches {
-							1|[local::at0050],
-							2|[local::at0051],
-							3|[local::at0052],
-							4|[local::at0053]
+							DV_ORDINAL matches {*}
 						}
 					}
-					ELEMENT[at0054] occurrences matches {0..1} matches {    -- 1. Clogged nose?
+					ELEMENT[at0054] occurrences matches {0..1} matches {    -- 3. I stop to catch my breath after walking 100 meters or after a few minutes
 						value matches {
-							1|[local::at0055],
-							2|[local::at0056],
-							3|[local::at0057],
-							4|[local::at0058]
+							DV_ORDINAL matches {*}
 						}
 					}
-					ELEMENT[at0059] occurrences matches {0..1} matches {    -- 2. Sneezing?
+					ELEMENT[at0059] occurrences matches {0..1} matches {    -- 4. I'm out of breath to leave the house
 						value matches {
-							1|[local::at0060],
-							2|[local::at0061],
-							3|[local::at0062],
-							4|[local::at0063]
-						}
-					}
-					ELEMENT[at0064] matches {    -- 2. Sneezing?
-						value matches {
-							1|[local::at0065],
-							2|[local::at0066],
-							3|[local::at0067],
-							4|[local::at0068]
-						}
-					}
-					ELEMENT[at0069] matches {    -- 3. Itchy nose?
-						value matches {
-							1|[local::at0070],
-							2|[local::at0071],
-							3|[local::at0072],
-							4|[local::at0073]
-						}
-					}
-					ELEMENT[at0074] occurrences matches {0..1} matches {    -- 4. Runny nose/Dripping nose?
-						value matches {
-							1|[local::at0075],
-							2|[local::at0076],
-							3|[local::at0077],
-							4|[local::at0078]
-						}
-					}
-					ELEMENT[at0079] occurrences matches {0..1} matches {    -- 5. Shortness of breath?
-						value matches {
-							1|[local::at0080],
-							2|[local::at0081],
-							3|[local::at0082],
-							4|[local::at0083]
-						}
-					}
-					ELEMENT[at0084] occurrences matches {0..1} matches {    -- 5. Shortness of breath?
-						value matches {
-							1|[local::at0085],
-							2|[local::at0086],
-							3|[local::at0087],
-							4|[local::at0088]
-						}
-					}
-					ELEMENT[at0089] occurrences matches {0..1} matches {    -- 6. Wheezing in the chest?
-						value matches {
-							1|[local::at0090],
-							2|[local::at0091],
-							3|[local::at0092],
-							4|[local::at0093]
-						}
-					}
-					ELEMENT[at0094] occurrences matches {0..1} matches {    -- 7. Chest tightness with physical exertion?
-						value matches {
-							1|[local::at0095],
-							2|[local::at0096],
-							3|[local::at0097],
-							4|[local::at0098]
-						}
-					}
-					ELEMENT[at0099] occurrences matches {0..1} matches {    -- 8. Fatigue/diffficulty with daily activities?
-						value matches {
-							1|[local::at0100],
-							2|[local::at0101],
-							3|[local::at0102],
-							4|[local::at0103]
+							DV_ORDINAL matches {*}
 						}
 					}
 				}
@@ -149,7 +70,7 @@ ontology
 		["en"] = <
 			items = <
 				["at0000"] = <
-					text = <"Modified Medical Research Dyspnea Questionnaire (nMRC)">
+					text = <"Modified Medical Research Council Dyspnea Questionnaire (nMRC)">
 					description = <"nMRC">
 				>
 				["at0001"] = <
@@ -161,263 +82,23 @@ ontology
 					description = <"@ internal @">
 				>
 				["at0004"] = <
-					text = <"1. Clogged nose?">
-					description = <"">
-				>
-				["at0005"] = <
-					text = <"Never">
-					description = <"">
-				>
-				["at0006"] = <
-					text = <"Up to 2 days per week">
-					description = <"">
-				>
-				["at0007"] = <
-					text = <"More than 2 days per week">
-					description = <"">
-				>
-				["at0008"] = <
-					text = <"Almost every day">
+					text = <"1. I get short of breath when rushing or walking on an incline.">
 					description = <"">
 				>
 				["at0039"] = <
-					text = <"1. Nariz Entupido?">
-					description = <"">
-				>
-				["at0040"] = <
-					text = <"Nunca">
-					description = <"">
-				>
-				["at0041"] = <
-					text = <"Até 2 dias por semana">
-					description = <"">
-				>
-				["at0042"] = <
-					text = <"Mais de 2 dias por semana">
-					description = <"">
-				>
-				["at0043"] = <
-					text = <"Quase todos os dias">
+					text = <"0. I only feel short of breath when I do intense physical exercise">
 					description = <"">
 				>
 				["at0049"] = <
-					text = <"1. Clogged nose?">
-					description = <"">
-				>
-				["at0050"] = <
-					text = <"Never">
-					description = <"">
-				>
-				["at0051"] = <
-					text = <"Up to 2 days per week">
-					description = <"">
-				>
-				["at0052"] = <
-					text = <"More than 2 days per week">
-					description = <"">
-				>
-				["at0053"] = <
-					text = <"Almost every day">
+					text = <"2. I walk slower than other people due to shortness of breath, or I have to stop to catch my breath when walking at my normal pace">
 					description = <"">
 				>
 				["at0054"] = <
-					text = <"1. Clogged nose?">
-					description = <"">
-				>
-				["at0055"] = <
-					text = <"Never">
-					description = <"">
-				>
-				["at0056"] = <
-					text = <"Up to 2 days per week">
-					description = <"">
-				>
-				["at0057"] = <
-					text = <"More than 2 days per week">
-					description = <"">
-				>
-				["at0058"] = <
-					text = <"Almost every day">
+					text = <"3. I stop to catch my breath after walking 100 meters or after a few minutes">
 					description = <"">
 				>
 				["at0059"] = <
-					text = <"2. Sneezing?">
-					description = <"">
-				>
-				["at0060"] = <
-					text = <"Never">
-					description = <"">
-				>
-				["at0061"] = <
-					text = <"Up to 2 days per week">
-					description = <"">
-				>
-				["at0062"] = <
-					text = <"More than 2 days per week">
-					description = <"">
-				>
-				["at0063"] = <
-					text = <"Almost every day">
-					description = <"">
-				>
-				["at0064"] = <
-					text = <"2. Sneezing?">
-					description = <"">
-				>
-				["at0065"] = <
-					text = <"Never">
-					description = <"">
-				>
-				["at0066"] = <
-					text = <"Up to 2 days per week">
-					description = <"">
-				>
-				["at0067"] = <
-					text = <"More than 2 days per week">
-					description = <"">
-				>
-				["at0068"] = <
-					text = <"Almost every day">
-					description = <"">
-				>
-				["at0069"] = <
-					text = <"3. Itchy nose?">
-					description = <"">
-				>
-				["at0070"] = <
-					text = <"Never">
-					description = <"">
-				>
-				["at0071"] = <
-					text = <"Up to 2 days per week">
-					description = <"">
-				>
-				["at0072"] = <
-					text = <"More than 2 days per week">
-					description = <"">
-				>
-				["at0073"] = <
-					text = <"Almost every day">
-					description = <"">
-				>
-				["at0074"] = <
-					text = <"4. Runny nose/Dripping nose?">
-					description = <"">
-				>
-				["at0075"] = <
-					text = <"Never">
-					description = <"">
-				>
-				["at0076"] = <
-					text = <"Up to 2 days per week">
-					description = <"">
-				>
-				["at0077"] = <
-					text = <"More than 2 days per week">
-					description = <"">
-				>
-				["at0078"] = <
-					text = <"Almost every day">
-					description = <"">
-				>
-				["at0079"] = <
-					text = <"5. Shortness of breath?">
-					description = <"">
-				>
-				["at0080"] = <
-					text = <"Never">
-					description = <"">
-				>
-				["at0081"] = <
-					text = <"Up to 2 days per week">
-					description = <"">
-				>
-				["at0082"] = <
-					text = <"More than 2 days per week">
-					description = <"">
-				>
-				["at0083"] = <
-					text = <"Almost every day">
-					description = <"">
-				>
-				["at0084"] = <
-					text = <"5. Shortness of breath?">
-					description = <"">
-				>
-				["at0085"] = <
-					text = <"Never">
-					description = <"">
-				>
-				["at0086"] = <
-					text = <"Up to 2 days per week">
-					description = <"">
-				>
-				["at0087"] = <
-					text = <"More than 2 days per week">
-					description = <"">
-				>
-				["at0088"] = <
-					text = <"Almost every day">
-					description = <"">
-				>
-				["at0089"] = <
-					text = <"6. Wheezing in the chest?">
-					description = <"">
-				>
-				["at0090"] = <
-					text = <"Never">
-					description = <"">
-				>
-				["at0091"] = <
-					text = <"Up to 2 days per week">
-					description = <"">
-				>
-				["at0092"] = <
-					text = <"More than 2 days per week">
-					description = <"">
-				>
-				["at0093"] = <
-					text = <"Almost every day">
-					description = <"">
-				>
-				["at0094"] = <
-					text = <"7. Chest tightness with physical exertion?">
-					description = <"">
-				>
-				["at0095"] = <
-					text = <"Never">
-					description = <"">
-				>
-				["at0096"] = <
-					text = <"Up to 2 days per week">
-					description = <"">
-				>
-				["at0097"] = <
-					text = <"More than 2 days per week">
-					description = <"">
-				>
-				["at0098"] = <
-					text = <"Almost every day">
-					description = <"">
-				>
-				["at0099"] = <
-					text = <"8. Fatigue/diffficulty with daily activities?">
-					description = <"">
-				>
-				["at0100"] = <
-					text = <"Never">
-					description = <"">
-				>
-				["at0101"] = <
-					text = <"Up to 2 days per week">
-					description = <"">
-				>
-				["at0102"] = <
-					text = <"More than 2 days per week">
-					description = <"">
-				>
-				["at0103"] = <
-					text = <"Almost every day">
+					text = <"4. I'm out of breath to leave the house">
 					description = <"">
 				>
 			>
